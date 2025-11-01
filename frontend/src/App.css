@@ -1,0 +1,330 @@
+/* --- Global Styles & Variables --- */
+:root {
+  --primary-color: #007bff;
+  --background-color: #f4f7fa;
+  --surface-color: #ffffff;
+  --text-primary: #121212;
+  --text-secondary: #6c757d;
+  --border-color: #dee2e6;
+  --sent-bubble-color: #007bff;
+  --received-bubble-color: #e9ecef;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+#root {
+  height: 100vh;
+  overflow: hidden;
+}
+
+
+/* --- Auth Page Styles --- */
+.auth-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.auth-container {
+  padding: 2.5rem 3rem;
+  background-color: var(--surface-color);
+  border-radius: 12px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 2rem;
+  color: var(--text-primary);
+}
+
+.auth-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.auth-container input {
+  padding: 0.8rem 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.auth-container input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.auth-container button {
+  padding: 0.8rem 1rem;
+  border: none;
+  border-radius: 8px;
+  background-color: var(--primary-color);
+  color: white;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.auth-container button:hover {
+  background-color: #0056b3;
+}
+
+.auth-container p {
+  margin-top: 1.5rem;
+  color: var(--text-secondary);
+}
+
+.auth-container a {
+  color: var(--primary-color);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+
+/* --- Chat Page Layout --- */
+.chat-page {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  height: 100vh;
+  background-color: var(--surface-color);
+}
+
+
+/* --- User List (Sidebar) --- */
+.user-list {
+  background-color: var(--background-color);
+  border-right: 1px solid var(--border-color);
+  display: flex;
+  flex-direction: column;
+}
+
+.user-list h3 {
+  padding: 1.5rem;
+  margin: 0;
+  font-size: 1.25rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.user-list ul {
+  list-style: none;
+  padding: 0.5rem;
+  margin: 0;
+  overflow-y: auto;
+  flex-grow: 1;
+}
+
+.user-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0.8rem 1rem;
+  cursor: pointer;
+  border-radius: 8px;
+  margin-bottom: 0.25rem;
+  transition: background-color 0.2s;
+}
+
+.user-list li:hover {
+  background-color: #e9ecef;
+}
+
+.user-list li.active {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.status-indicator {
+  height: 10px;
+  width: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.status-indicator.online { background-color: #28a745; }
+.status-indicator.offline { background-color: #6c757d; }
+.user-list li.active .status-indicator.offline { background-color: #f8f9fa; }
+
+
+/* --- Chat Window --- */
+.chat-window {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.chat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  font-weight: 600;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.chat-header button {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: transparent;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+.chat-header button:hover {
+  background-color: var(--background-color);
+  border-color: #adb5bd;
+}
+
+/* --- Messages Container --- */
+.messages-container {
+  flex-grow: 1;
+  padding: 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* --- Message Bubbles --- */
+.message {
+  max-width: 65%;
+  padding: 0.75rem 1.25rem;
+  border-radius: 18px;
+  word-wrap: break-word;
+  line-height: 1.5;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.message.sent {
+  background-color: var(--sent-bubble-color);
+  color: white;
+  align-self: flex-end;
+  border-bottom-right-radius: 4px;
+}
+
+.message.received {
+  background-color: var(--received-bubble-color);
+  color: var(--text-primary);
+  align-self: flex-start;
+  border-bottom-left-radius: 4px;
+}
+
+.message-content { margin: 0; }
+.message-meta {
+  font-size: 0.75rem;
+  margin-top: 5px;
+  text-align: right;
+  opacity: 0.8;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Message Input Area --- */
+.message-input {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-top: 1px solid var(--border-color);
+  background-color: var(--background-color);
+}
+
+.message-input input {
+  flex-grow: 1;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--border-color);
+  border-radius: 20px;
+  font-size: 1rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.message-input input:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.15);
+}
+
+.message-input button {
+  padding: 0.8rem 1.5rem;
+  border: none;
+  border-radius: 20px;
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.message-input button:hover {
+  background-color: #0056b3;
+}
+/* --- Add these new styles to the end of App.css --- */
+
+.user-list li {
+  gap: 0; /* Reset gap to control spacing manually */
+  justify-content: space-between;
+}
+
+.status-container {
+    padding-right: 12px;
+}
+
+.user-details {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    overflow: hidden; /* Important for text truncation */
+    padding-right: 10px;
+}
+
+.user-details .username {
+    font-weight: 500;
+}
+
+.latest-message {
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+    white-space: nowrap; /* Prevent wrapping */
+    overflow: hidden; /* Hide overflow */
+    text-overflow: ellipsis; /* Add ... */
+}
+
+/* Change text color of latest message on active item */
+.user-list li.active .latest-message {
+    color: rgba(255, 255, 255, 0.75);
+}
+
+.unread-badge {
+    background-color: #dc3545; /* A nice red color */
+    color: white;
+    font-size: 0.75rem;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+}
